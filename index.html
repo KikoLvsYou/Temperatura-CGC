@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperaturas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+            color: #333;
+        }
+
+        body.cold {
+            background-color: #3498db;
+        }
+
+        body.mild {
+            background-color: #f1c40f;
+        }
+
+        body.hot {
+            background-color: #e74c3c;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 2.5rem;
+        }
+
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #34495e;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .converter-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .converter-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-section, .output-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #34495e;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .history-section {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .reference {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .reference a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .reference a:hover {
+            text-decoration: underline;
+        }
+
+        .temperature-status {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body class="mild">
+    <div class="container">
+        <h1>🌡️ Conversor de Temperaturas</h1>
+        
+        <p class="description">
+            Conversor intuitivo de temperatura!
+            O fundo muda de cor automaticamente de acordo com a temperatura: 
+            <span style="color: #3498db;">azul para frio</span>, 
+            <span style="color: #f1c40f;">amarelo para ameno</span> e 
+            <span style="color: #e74c3c;">vermelho para quente</span>.
+        </p>
+        
+        <div class="converter-container">
+            <div class="input-section">
+                <h2>Entrada</h2>
+                <div class="form-group">
+                    <label for="temperature">Temperatura:</label>
+                    <input type="number" id="temperature" placeholder="Digite a temperatura" step="any">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fromUnit">Converter de:</label>
+                    <select id="fromUnit">
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="toUnit">Para:</label>
+                    <select id="toUnit">
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+                
+                <button id="convertBtn">Converter</button>
+                <button id="promptBtn">Usar Prompt</button>
+                <button id="resetBtn">Limpar</button>
+            </div>
+            
+            <div class="output-section">
+                <h2>Resultado</h2>
+                <div class="result" id="result">
+                    Aguardando conversão...
+                </div>
+                <div class="temperature-status" id="temperatureStatus">
+                    Temperatura: Amena
+                </div>
+                
+                <div class="history-section">
+                    <h3>Histórico de Conversões</h3>
+                    <table id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>De</th>
+                                <th>Para</th>
+                                <th>Valor</th>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <!-- Histórico será preenchido dinamicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+
+    <script>
+        // Elementos DOM
+        const temperatureInput = document.getElementById('temperature');
+        const fromUnitSelect = document.getElementById('fromUnit');
+        const toUnitSelect = document.getElementById('toUnit');
+        const convertBtn = document.getElementById('convertBtn');
+        const promptBtn = document.getElementById('promptBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultDiv = document.getElementById('result');
+        const temperatureStatus = document.getElementById('temperatureStatus');
+        const historyBody = document.getElementById('historyBody');
+        const body = document.body;
+
+        // Histórico de conversões
+        let conversionHistory = [];
+
+        // Funções de conversão
+        function celsiusToFahrenheit(celsius) {
+            return (celsius * 9/5) + 32;
+        }
+
+        function fahrenheitToCelsius(fahrenheit) {
+            return (fahrenheit - 32) * 5/9;
+        }
+
+        function celsiusToKelvin(celsius) {
+            return celsius + 273.15;
+        }
+
+        function kelvinToCelsius(kelvin) {
+            return kelvin - 273.15;
+        }
+
+        function fahrenheitToKelvin(fahrenheit) {
+            return celsiusToKelvin(fahrenheitToCelsius(fahrenheit));
+        }
+
+        function kelvinToFahrenheit(kelvin) {
+            return celsiusToFahrenheit(kelvinToCelsius(kelvin));
+        }
+
+        // Arredondar para 2 casas decimais
+        function roundToTwoDecimals(value) {
+            return Math.round(value * 100) / 100;
+        }
+
+        // Validar entrada
+        function isValidTemperature(value) {
+            return !isNaN(value) && isFinite(value);
+        }
+
+        // Atualizar cor de fundo baseada na temperatura
+        function updateBackgroundColor(temperature, unit) {
+            let celsiusTemp;
+            
+            // Converter para Celsius para determinar a cor
+            switch(unit) {
+                case 'celsius':
+                    celsiusTemp = temperature;
+                    break;
+                case 'fahrenheit':
+                    celsiusTemp = fahrenheitToCelsius(temperature);
+                    break;
+                case 'kelvin':
+                    celsiusTemp = kelvinToCelsius(temperature);
+                    break;
+            }
+            
+            // Remover classes existentes
+            body.classList.remove('cold', 'mild', 'hot');
+            
+            // Adicionar classe apropriada
+            if (celsiusTemp < 10) {
+                body.classList.add('cold');
+                temperatureStatus.textContent = 'Temperatura: Fria';
+            } else if (celsiusTemp > 25) {
+                body.classList.add('hot');
+                temperatureStatus.textContent = 'Temperatura: Quente';
+            } else {
+                body.classList.add('mild');
+                temperatureStatus.textContent = 'Temperatura: Amena';
+            }
+        }
+
+        // Realizar conversão
+        function convertTemperature() {
+            const temperature = parseFloat(temperatureInput.value);
+            const fromUnit = fromUnitSelect.value;
+            const toUnit = toUnitSelect.value;
+            
+            // Validação
+            if (!isValidTemperature(temperature)) {
+                resultDiv.textContent = 'Por favor, insira uma temperatura válida.';
+                return;
+            }
+            
+            let result;
+            
+            // Determinar qual função de conversão usar
+            if (fromUnit === toUnit) {
+                result = temperature;
+            } else if (fromUnit === 'celsius' && toUnit === 'fahrenheit') {
+                result = celsiusToFahrenheit(temperature);
+            } else if (fromUnit === 'celsius' && toUnit === 'kelvin') {
+                result = celsiusToKelvin(temperature);
+            } else if (fromUnit === 'fahrenheit' && toUnit === 'celsius') {
+                result = fahrenheitToCelsius(temperature);
+            } else if (fromUnit === 'fahrenheit' && toUnit === 'kelvin') {
+                result = fahrenheitToKelvin(temperature);
+            } else if (fromUnit === 'kelvin' && toUnit === 'celsius') {
+                result = kelvinToCelsius(temperature);
+            } else if (fromUnit === 'kelvin' && toUnit === 'fahrenheit') {
+                result = kelvinToFahrenheit(temperature);
+            }
+            
+            // Arredondar resultado
+            result = roundToTwoDecimals(result);
+            
+            // Exibir resultado
+            const fromSymbol = getTemperatureSymbol(fromUnit);
+            const toSymbol = getTemperatureSymbol(toUnit);
+            resultDiv.textContent = `${temperature}${fromSymbol} = ${result}${toSymbol}`;
+            
+            // Atualizar cor de fundo
+            updateBackgroundColor(temperature, fromUnit);
+            
+            // Adicionar ao histórico
+            addToHistory(temperature, fromUnit, result, toUnit);
+        }
+
+        // Obter símbolo da unidade de temperatura
+        function getTemperatureSymbol(unit) {
+            switch(unit) {
+                case 'celsius': return '°C';
+                case 'fahrenheit': return '°F';
+                case 'kelvin': return 'K';
+                default: return '';
+            }
+        }
+
+        // Adicionar conversão ao histórico
+        function addToHistory(fromValue, fromUnit, toValue, toUnit) {
+            const conversion = {
+                fromValue,
+                fromUnit,
+                toValue,
+                toUnit,
+                timestamp: new Date().toLocaleTimeString()
+            };
+            
+            conversionHistory.unshift(conversion);
+            
+            // Manter apenas as últimas 5 conversões
+            if (conversionHistory.length > 5) {
+                conversionHistory.pop();
+            }
+            
+            updateHistoryTable();
+        }
+
+        // Atualizar tabela de histórico
+        function updateHistoryTable() {
+            historyBody.innerHTML = '';
+            
+            conversionHistory.forEach(conversion => {
+                const row = document.createElement('tr');
+                
+                const fromCell = document.createElement('td');
+                fromCell.textContent = `${conversion.fromValue} ${getTemperatureSymbol(conversion.fromUnit)}`;
+                
+                const toCell = document.createElement('td');
+                toCell.textContent = `${getTemperatureSymbol(conversion.toUnit)}`;
+                
+                const valueCell = document.createElement('td');
+                valueCell.textContent = conversion.fromValue;
+                
+                const resultCell = document.createElement('td');
+                resultCell.textContent = conversion.toValue;
+                
+                row.appendChild(fromCell);
+                row.appendChild(toCell);
+                row.appendChild(valueCell);
+                row.appendChild(resultCell);
+                
+                historyBody.appendChild(row);
+            });
+        }
+
+        // Usar prompt para entrada
+        function usePromptForInput() {
+            const temperature = prompt('Digite a temperatura:');
+            
+            if (temperature !== null) {
+                const tempValue = parseFloat(temperature);
+                
+                if (isValidTemperature(tempValue)) {
+                    temperatureInput.value = tempValue;
+                    convertTemperature();
+                } else {
+                    alert('Por favor, insira um valor numérico válido.');
+                }
+            }
+        }
+
+        // Limpar campos
+        function resetFields() {
+            temperatureInput.value = '';
+            resultDiv.textContent = 'Aguardando conversão...';
+            temperatureStatus.textContent = 'Temperatura: Amena';
+            body.classList.remove('cold', 'hot');
+            body.classList.add('mild');
+        }
+
+        // Event Listeners
+        convertBtn.addEventListener('click', convertTemperature);
+        
+        promptBtn.addEventListener('click', usePromptForInput);
+        
+        resetBtn.addEventListener('click', resetFields);
+        
+        temperatureInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                convertTemperature();
+            }
+        });
+        
+        // Evento de input para atualização em tempo real (para algumas unidades)
+        temperatureInput.addEventListener('input', function() {
+            const temp = parseFloat(temperatureInput.value);
+            
+            if (isValidTemperature(temp)) {
+                updateBackgroundColor(temp, fromUnitSelect.value);
+            }
+        });
+        
+        // Inicializar tabela de histórico
+        updateHistoryTable();
+    </script>
+</body>
+</html>
